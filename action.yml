@@ -1,0 +1,104 @@
+name: 'AI Code Review'
+description: 'Automated AI-powered code review for pull requests using OpenAI or Anthropic'
+author: 'yourusername'
+branding:
+  icon: 'code'
+  color: 'purple'
+
+inputs:
+  github-token:
+    description: 'GitHub token for API access'
+    required: true
+    default: ${{ github.token }}
+
+  openai-api-key:
+    description: 'OpenAI API key (required if not using Anthropic)'
+    required: false
+
+  anthropic-api-key:
+    description: 'Anthropic API key (required if not using OpenAI)'
+    required: false
+
+  model:
+    description: 'LLM model to use (gpt-4o-mini, gpt-4o, claude-3-5-sonnet-20241022, etc.)'
+    required: false
+    default: 'gpt-4o-mini'
+
+  max-tokens:
+    description: 'Maximum tokens per review request'
+    required: false
+    default: '4000'
+
+  temperature:
+    description: 'LLM temperature (0-1)'
+    required: false
+    default: '0.1'
+
+  severity-threshold:
+    description: 'Minimum severity to post comments: low, medium, high, critical'
+    required: false
+    default: 'medium'
+
+  exclude-patterns:
+    description: 'Comma-separated glob patterns to exclude from review'
+    required: false
+    default: '*.md,*.txt,*.json,*.lock,*.yaml,*.yml,package-lock.json,yarn.lock,pnpm-lock.yaml'
+
+  include-patterns:
+    description: 'Comma-separated glob patterns to include in review'
+    required: false
+    default: '**/*'
+
+  custom-instructions:
+    description: 'Additional instructions for the LLM reviewer'
+    required: false
+
+  review-title:
+    description: 'Title for the review'
+    required: false
+    default: '🤖 AI Code Review'
+
+  comment-mode:
+    description: 'Comment mode: inline (per-line) or summary (single comment)'
+    required: false
+    default: 'inline'
+
+  max-files:
+    description: 'Maximum number of files to review per PR'
+    required: false
+    default: '20'
+
+  max-lines-per-file:
+    description: 'Maximum lines per file to review'
+    required: false
+    default: '500'
+
+  fail-on-critical:
+    description: 'Fail the workflow if critical issues are found'
+    required: false
+    default: 'false'
+
+outputs:
+  review-summary:
+    description: 'Summary of review findings'
+    value: ${{ steps.review.outputs.summary }}
+
+  critical-count:
+    description: 'Number of critical issues found'
+    value: ${{ steps.review.outputs.critical-count }}
+
+  high-count:
+    description: 'Number of high issues found'
+    value: ${{ steps.review.outputs.high-count }}
+
+  medium-count:
+    description: 'Number of medium issues found'
+    value: ${{ steps.review.outputs.medium-count }}
+
+  low-count:
+    description: 'Number of low issues found'
+    value: ${{ steps.review.outputs.low-count }}
+
+runs:
+  using: 'node20'
+  main: 'dist/index.js'

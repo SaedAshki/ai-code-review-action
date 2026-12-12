@@ -1,0 +1,20 @@
+# Source files (not needed in published package)
+src/
+tests/
+*.ts
+!dist/
+
+# Config files
+tsconfig.json
+vitest.config.ts
+.eslintrc.*
+.prettierrc*
+.github/
+
+# Documentation (keep README)
+*.md
+!README.md
+
+# Misc
+.gitignore
+.gitattributes
